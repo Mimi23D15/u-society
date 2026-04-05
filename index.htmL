@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>U Society | Nexus Digital Group</title>
+    <style>
+        :root {
+            --black: #000000;
+            --dark-gray: #111111;
+            --cream: #fdfcf5;
+            --gold: #c4a77d;
+            --white: #ffffff;
+            --glass: rgba(255, 255, 255, 0.05);
+        }
+
+        body {
+            font-family: 'SF Pro Display', -apple-system, sans-serif;
+            margin: 0;
+            background-color: var(--black);
+            color: var(--white);
+            overflow-x: hidden;
+        }
+
+        /* --- PANTALLA DE ENTRADA MODERNA --- */
+        #auth-screen {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.9)), 
+                        url('https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?q=80&w=1000&auto=format&fit=crop'); 
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 5000;
+        }
+
+        .auth-nav {
+            position: absolute; top: 40px; right: 5%;
+            font-size: 0.9rem; letter-spacing: 1px;
+        }
+        .auth-nav span { color: var(--gold); cursor: pointer; font-weight: bold; margin-left: 10px; }
+
+        .auth-box {
+            background: var(--cream);
+            padding: 50px;
+            border-radius: 30px;
+            width: 400px;
+            text-align: center;
+            color: var(--black);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
+
+        .auth-box h2 { font-size: 2rem; margin-bottom: 10px; letter-spacing: -1px; }
+        .auth-box p { font-size: 0.9rem; opacity: 0.7; margin-bottom: 30px; }
+
+        input, select {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            background: #f9f9f9;
+            font-size: 1rem;
+            box-sizing: border-box;
+        }
+
+        .btn-action {
+            background: var(--black);
+            color: var(--white);
+            border: none;
+            padding: 18px;
+            width: 100%;
+            border-radius: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: 0.3s;
+        }
+        .btn-action:hover { background: #333; transform: scale(1.02); }
+
+        /* --- INTERFAZ PRINCIPAL --- */
+        #main-app { display: none; }
+
+        nav {
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--glass);
+        }
+
+        .logo { font-size: 1.5rem; font-weight: 900; letter-spacing: 2px; }
+        .logo span { color: var(--gold); }
+
+        .container {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+            padding: 40px 5%;
+        }
+
+        .card {
+            background: var(--dark-gray);
+            border: 1px solid var(--glass);
+            padding: 30px;
+            border-radius: 25px;
+            margin-bottom: 30px;
+        }
+
+        /* --- FORO Y MAPA --- */
+        .forum-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .uni-tag { background: var(--gold); color: var(--black); padding: 5px 12px; border-radius: 8px; font-weight: bold; font-size: 0.8rem; }
+
+        .post { background: rgba(255,255,255,0.03); padding: 20px; border-radius: 15px; margin-bottom: 15px; }
+
+        .map-box {
+            width: 100%;
+            height: 350px;
+            border-radius: 20px;
+            background: #222;
+            overflow: hidden;
+        }
+
+        /* --- PRECIOS Y PAGOS --- */
+        .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-top: 40px; }
+        .plan { background: var(--white); color: var(--black); padding: 30px; border-radius: 25px; text-align: center; }
+        .plan.vip { background: var(--gold); }
+        .plan h3 { margin-top: 0; text-transform: uppercase; font-size: 0.9rem; letter-spacing: 2px; }
+        .plan .price { font-size: 2.5rem; font-weight: 900; margin: 20px 0; }
+
+        .payments { margin-top: 30px; display: flex; justify-content: center; gap: 20px; opacity: 0.6; font-weight: bold; font-size: 0.8rem; }
+    </style>
+</head>
+<body>
+
+    <div id="auth-screen">
+        <div class="auth-nav">
+            <span id="nav-text">¿Ya tienes cuenta?</span> 
+            <span onclick="toggleAuth()" id="nav-link">INICIA SESIÓN AQUÍ</span>
+        </div>
+
+        <div class="auth-box">
+            <h2 id="auth-title">U SOCIETY</h2>
+            <p id="auth-subtitle">Registrarte para unirte al parche</p>
+            
+            <div id="auth-fields">
+                <input type="text" id="user-input" placeholder="Nombre de usuario">
+                
+                <div id="register-only">
+                    <input type="email" id="email-input" placeholder="Correo institucional">
+                    <select id="uni-input">
+                        <option value="">Selecciona tu Universidad</option>
+                        <option>U. de los Andes</option>
+                        <option>U. Javeriana</option>
+                        <option>U. Nacional</option>
+                        <option>U. de la Sabana</option>
+                        <option>U. Rosario</option>
+                        <option>U. Externado</option>
+                    </select>
+                </div>
+
+                <input type="password" id="pass-input" placeholder="Contraseña">
+                <button class="btn-action" onclick="entrar()">ENTRAR AL PARCHE</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="main-app">
+        <nav>
+            <div class="logo">U <span>SOCIETY</span></div>
+            <div style="display: flex; gap: 20px; align-items: center;">
+                <span id="display-name"></span>
+                <span style="color: var(--gold);">🔥 Racha: 1 día</span>
+            </div>
+        </nav>
+
+        <div class="container">
+            <main>
+                <div class="card">
+                    <div class="forum-header">
+                        <h2>Study Squad 📚</h2>
+                        <span class="uni-tag" id="display-uni"></span>
+                    </div>
+                    <div class="post">
+                        <b>@Mateo:</b> "¿Alguien sabe si abren la biblioteca hoy hasta tarde?"
+                        <p style="font-size: 0.9rem; opacity: 0.6;">Hace 5 min en el foro de tu Universidad.</p>
+                    </div>
+                    <button class="btn-action" style="width: auto; padding: 10px 20px; font-size: 0.7rem;">NUEVA DUDA (+10 Puntos)</button>
+                </div>
+
+                <div class="card">
+                    <h2>Social Map Bogotá 📍</h2>
+                    <div class="map-box">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d127253.94723146445!2d-74.1540602!3d4.6482837!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e3f9bfd2da6cb29%3A0x239d635520a33914!2zQm9nb3TDoA!5e0!3m2!1ses!2sco!4v1712250000000!5m2!1ses!2sco" width="100%" height="100%" style="border:0; filter: invert(90%);" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                </div>
+
+                <div class="pricing-grid">
+                    <div class="plan">
+                        <h3>Socio</h3>
+                        <div class="price">$0</div>
+                        <p>Acceso básico al foro y mapa público.</p>
+                    </div>
+                    <div class="plan">
+                        <h3>Early Bird 🔥</h3>
+                        <div class="price">$1</div>
+                        <p>3 meses de prueba.<br>Después <b>$20/mes</b>.</p>
+                    </div>
+                    <div class="plan vip">
+                        <h3>VIP Elite 💎</h3>
+                        <div class="price">$39</div>
+                        <p>Beneficios Premium.<br><b>$349/año</b>.</p>
+                    </div>
+                </div>
+
+                <div class="payments">
+                    PSE • BANCOLOMBIA • NEQUI • VISA • MASTER CARD
+                </div>
+            </main>
+
+            <aside>
+                <div class="card" style="border-color: var(--gold);">
+                    <h3 style="color: var(--gold); margin-top: 0;">Nexus Digital Profile</h3>
+                    <p>U-Points: <b>50</b></p>
+                    <hr style="opacity: 0.1; margin: 20px 0;">
+                    <p style="font-size: 0.8rem; opacity: 0.5;">Tu actividad genera bienestar. El 10% de Nexus Digital Group va a salud mental universitaria.</p>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <script>
+        let isLogin = false;
+
+        function toggleAuth() {
+            isLogin = !isLogin;
+            const regOnly = document.getElementById('register-only');
+            const title = document.getElementById('auth-title');
+            const subtitle = document.getElementById('auth-subtitle');
+            const navText = document.getElementById('nav-text');
+            const navLink = document.getElementById('nav-link');
+
+            if (isLogin) {
+                regOnly.style.display = 'none';
+                title.innerText = 'BIENVENIDO';
+                subtitle.innerText = 'Inicia sesión en U Society';
+                navText.innerText = '¿No tienes cuenta?';
+                navLink.innerText = 'REGÍSTRATE PARA UNIRTE';
+            } else {
+                regOnly.style.display = 'block';
+                title.innerText = 'U SOCIETY';
+                subtitle.innerText = 'Registrarte para unirte al parche';
+                navText.innerText = '¿Ya tienes cuenta?';
+                navLink.innerText = 'INICIA SESIÓN AQUÍ';
+            }
+        }
+
+        function entrar() {
+            const user = document.getElementById('user-input').value;
+            const uni = document.getElementById('uni-input').value;
+
+            if (user === "") {
+                alert("Por favor ingresa tu usuario");
+                return;
+            }
+
+            document.getElementById('auth-screen').style.display = 'none';
+            document.getElementById('main-app').style.display = 'block';
+            document.getElementById('display-name').innerText = "Hola, " + user;
+            document.getElementById('display-uni').innerText = isLogin ? "Tu Universidad" : uni;
+        }
+    </script>
+</body>
+</html>
